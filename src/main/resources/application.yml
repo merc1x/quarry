@@ -18,3 +18,4 @@ quarry:
     max: 20
   engine:
     path: ${QUARRY_STOCKFISH_PATH:stockfish}
+    pool-size: 0

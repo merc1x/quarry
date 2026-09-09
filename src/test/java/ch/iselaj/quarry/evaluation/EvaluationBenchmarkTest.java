@@ -2,6 +2,7 @@ package ch.iselaj.quarry.evaluation;
 
 import ch.iselaj.quarry.IntegrationTest;
 import ch.iselaj.quarry.position.PgnParser;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
 import org.slf4j.Logger;
@@ -34,6 +35,14 @@ class EvaluationBenchmarkTest extends IntegrationTest {
     @Autowired
     PgnParser parser;
 
+    @Autowired
+    EvaluationRepository repository;
+
+    @BeforeEach
+    void clearCache() {
+        repository.deleteAll();
+    }
+
     @Test
     void measuresSequentialEvaluation() {
         var positions = parser.parse(GAME);
@@ -45,10 +54,26 @@ class EvaluationBenchmarkTest extends IntegrationTest {
         }
         var elapsed = Duration.between(start, Instant.now());
 
-        log.info("evaluated {} positions at depth {} in {} ms, {} ms per position",
+        log.info("sequential: {} positions at depth {} in {} ms, {} ms per position",
                 positions.size(),
                 depth,
                 elapsed.toMillis(),
                 elapsed.toMillis() / positions.size());
+    }
+
+    @Test
+    void measuresParallelEvaluation() {
+        var fens = parser.parse(GAME).stream().map(m -> m.fen()).toList();
+        var depth = 16;
+
+        var start = Instant.now();
+        service.evaluateAll(fens, depth);
+        var elapsed = Duration.between(start, Instant.now());
+
+        log.info("parallel: {} positions at depth {} in {} ms, {} ms per position",
+                fens.size(),
+                depth,
+                elapsed.toMillis(),
+                elapsed.toMillis() / fens.size());
     }
 }
