@@ -4,7 +4,7 @@ Chess data pipeline. Fetches games from Lichess and Chess.com, parses them into 
 
 quarry does the fetching and the computing. It does not interpret. Anything that requires chess understanding, such as opening repertoires, deviation detection or training, lives in the services that consume this API.
 
-> **Status** Early development. Games are imported from Lichess and parsed into positions. Stockfish evaluation is next.
+> **Status** In development. Games are imported from Lichess, parsed into positions, and evaluated by a pool of Stockfish processes. The REST API is next.
 
 ## Why this exists
 
@@ -47,9 +47,28 @@ curl localhost:8080/actuator/health
 ```
 
 PostgreSQL is published on host port `5433`, not the default `5432`, so it does not collide with a locally installed server. Flyway applies the schema on startup.
+
 Docker must be running before `./mvnw test`, since the integration tests start a PostgreSQL container.
 
-Stockfish is not required for the early milestones. Lichess exposes its own server side evaluations for a large share of games, which is enough to build the storage and query layers before the engine pool exists.
+### Stockfish
+
+Engine tests and evaluation need a Stockfish binary on the machine. The path comes from `QUARRY_STOCKFISH_PATH` and defaults to `stockfish` on the PATH. Tests that need the engine are skipped when the variable is unset, so the build still passes without it.
+
+The player to import comes from `QUARRY_IMPORT_USERNAME`. Neither variable is committed.
+
+## Performance
+
+Measured on one game of 40 positions at depth 16.
+
+| Approach | Per position |
+|---|---|
+| One process started per position | ~970 ms |
+| Pooled process, sequential | ~310-470 ms |
+| Pooled processes, parallel | ~58 ms |
+
+Two separate effects are at work. Keeping processes alive removes the startup and UCI handshake cost, which dominated the naive version. Running them concurrently then scales with core count. The sequential figures vary noticeably between runs, so treat them as a range rather than a fixed number.
+
+Reproduce with `QUARRY_BENCHMARK=true ./mvnw test -Dtest=EvaluationBenchmarkTest`.
 
 ## Planned API
 
@@ -68,12 +87,12 @@ The evaluation endpoint answers synchronously for cached positions and enqueues 
 - [x] **M2** Import games and persist them idempotently
 - [x] **M3** Parse PGN into positions using chesslib
 - [x] **M4** Test suite with Testcontainers
-- [ ] **M5** Talk to a single Stockfish process over UCI, synchronously
-- [ ] **M6** Engine pool, virtual thread orchestration, resumable imports
+- [x] **M5** Talk to a single Stockfish process over UCI, synchronously
+- [x] **M6** Engine pool with parallel evaluation over virtual threads
 - [ ] **M7** REST API and query layer
-- [ ] **M8** Chess.com as a second source behind the same `GameSource` interface
+- [ ] **M8** Ingest the evaluations Lichess already ships with its games
 
-Milestone 6 is the substance of this project. Everything before it is groundwork.
+Out of scope for now, kept here so the reasoning is not lost. Chess.com as a second source behind the same `GameSource` interface, and an import of the public Lichess puzzle database.
 
 ## Rate limits and etiquette
 
