@@ -16,3 +16,5 @@ quarry:
   import:
     username: ${QUARRY_IMPORT_USERNAME:AnishGiri}
     max: 20
+  engine:
+    path: ${QUARRY_STOCKFISH_PATH:stockfish}
