@@ -67,7 +67,7 @@ The evaluation endpoint answers synchronously for cached positions and enqueues 
 - [x] **M1** Fetch a player's games from Lichess and count them
 - [x] **M2** Import games and persist them idempotently
 - [x] **M3** Parse PGN into positions using chesslib
-- [ ] **M4** Test suite with Testcontainers
+- [x] **M4** Test suite with Testcontainers
 - [ ] **M5** Talk to a single Stockfish process over UCI, synchronously
 - [ ] **M6** Engine pool, virtual thread orchestration, resumable imports
 - [ ] **M7** REST API and query layer
