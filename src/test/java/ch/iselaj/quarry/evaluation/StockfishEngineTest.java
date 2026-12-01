@@ -16,6 +16,11 @@ class StockfishEngineTest {
     private static final String MATE_IN_ONE =
             "6k1/5ppp/8/8/8/8/8/R5K1 w - - 0 1";
 
+    // White is a full rook up. Black to move, so the raw engine score is
+    // negative from Black's side and must come back positive for White.
+    private static final String WHITE_WINNING_BLACK_TO_MOVE =
+            "6k1/5ppp/8/8/8/8/5PPP/R5K1 b - - 0 1";
+
     @Test
     void evaluatesTheStartingPosition() {
         try (var engine = new StockfishEngine(STOCKFISH)) {
@@ -34,6 +39,15 @@ class StockfishEngineTest {
             var result = engine.evaluate(MATE_IN_ONE, 12);
 
             assertThat(result.mateIn()).isNotNull();
+        }
+    }
+    
+    @Test
+    void reportsScoresFromWhitesPointOfView() {
+        try (var engine = new StockfishEngine(STOCKFISH)) {
+            var result = engine.evaluate(WHITE_WINNING_BLACK_TO_MOVE, 12);
+
+            assertThat(result.centipawns()).isPositive();
         }
     }
 }

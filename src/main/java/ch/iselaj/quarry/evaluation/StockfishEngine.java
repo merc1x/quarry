@@ -35,6 +35,8 @@ public class StockfishEngine implements AutoCloseable {
         return version;
     }
 
+    
+
     public EngineEvaluation evaluate(String fen, int depth) {
         send("position fen " + fen);
         send("go depth " + depth);
@@ -57,6 +59,13 @@ public class StockfishEngine implements AutoCloseable {
 
         if (bestMove == null) {
             throw new IllegalStateException("Engine did not return a best move");
+        }
+
+                // The engine reports from the side to move. Everything in quarry is
+        // stored from White's point of view, so flip when Black is to move.
+        if (blackToMove(fen)) {
+            centipawns = centipawns == null ? null : -centipawns;
+            mateIn = mateIn == null ? null : -mateIn;
         }
 
         return new EngineEvaluation(fen, depth, centipawns, mateIn, bestMove, version);
@@ -105,6 +114,11 @@ public class StockfishEngine implements AutoCloseable {
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }
+    }
+
+    private boolean blackToMove(String fen) {
+        var parts = fen.split("\\s+");
+        return parts.length > 1 && parts[1].equals("b");
     }
 
     @Override
