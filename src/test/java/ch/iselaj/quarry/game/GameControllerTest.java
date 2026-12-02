@@ -1,5 +1,6 @@
 package ch.iselaj.quarry.game;
 
+import ch.iselaj.quarry.source.PlayerNotFoundException;
 import ch.iselaj.quarry.source.UpstreamRateLimitedException;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -159,6 +160,19 @@ class GameControllerTest {
                 .andExpect(status().isServiceUnavailable())
                 .andExpect(jsonPath("$.status").value(503))
                 .andExpect(jsonPath("$.error").value("lichess is rate limiting us, try again later"));
+    }
+
+    @Test
+    void unknownPlayerIs404() throws Exception {
+        when(importService.importGames(anyString(), anyString(), anyInt()))
+                .thenThrow(new PlayerNotFoundException("lichess", "nobody"));
+
+        mvc.perform(post("/api/imports").contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"source":"lichess","username":"nobody"}"""))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.status").value(404))
+                .andExpect(jsonPath("$.error").value("lichess has no player called 'nobody'"));
     }
 
     @Test

@@ -1,6 +1,7 @@
 package ch.iselaj.quarry.source.lichess;
 
 import ch.iselaj.quarry.source.GameSource;
+import ch.iselaj.quarry.source.PlayerNotFoundException;
 import ch.iselaj.quarry.source.RawGame;
 import ch.iselaj.quarry.source.UpstreamRateLimitedException;
 import tools.jackson.databind.ObjectMapper;
@@ -64,6 +65,11 @@ public class LichessGameSource implements GameSource {
         if (response.statusCode() == 429) {
             discard(response);
             throw new UpstreamRateLimitedException(name());
+        }
+
+        if (response.statusCode() == 404) {
+            discard(response);
+            throw new PlayerNotFoundException(name(), username);
         }
 
         if (response.statusCode() != 200) {

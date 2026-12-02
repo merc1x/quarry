@@ -2,6 +2,7 @@ package ch.iselaj.quarry.config;
 
 import ch.iselaj.quarry.game.GameNotFoundException;
 import ch.iselaj.quarry.game.UnknownSourceException;
+import ch.iselaj.quarry.source.PlayerNotFoundException;
 import ch.iselaj.quarry.source.UpstreamRateLimitedException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -68,6 +69,11 @@ public class ApiExceptionHandler {
     @ExceptionHandler(UnknownSourceException.class)
     ResponseEntity<ApiErrorResponse> unknownSource(UnknownSourceException e) {
         return error(HttpStatus.BAD_REQUEST, e.getMessage());
+    }
+
+    @ExceptionHandler(PlayerNotFoundException.class)
+    ResponseEntity<ApiErrorResponse> playerNotFound(PlayerNotFoundException e) {
+        return error(HttpStatus.NOT_FOUND, e.getMessage());
     }
 
     @ExceptionHandler(UpstreamRateLimitedException.class)
