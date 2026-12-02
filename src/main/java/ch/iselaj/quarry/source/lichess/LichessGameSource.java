@@ -2,6 +2,7 @@ package ch.iselaj.quarry.source.lichess;
 
 import ch.iselaj.quarry.source.GameSource;
 import ch.iselaj.quarry.source.RawGame;
+import ch.iselaj.quarry.source.UpstreamRateLimitedException;
 import tools.jackson.databind.ObjectMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -58,6 +59,11 @@ public class LichessGameSource implements GameSource {
             discard(response);
             sleep(RATE_LIMIT_BACKOFF);
             response = send(request);
+        }
+
+        if (response.statusCode() == 429) {
+            discard(response);
+            throw new UpstreamRateLimitedException(name());
         }
 
         if (response.statusCode() != 200) {
