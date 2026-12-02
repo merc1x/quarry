@@ -68,4 +68,8 @@ public class Evaluation {
     public String getBestMove() {
         return bestMove;
     }
+
+    public String getEngineVersion() {
+        return engineVersion;
+    }
 }
