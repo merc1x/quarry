@@ -1,0 +1,47 @@
+{
+  "games": [
+    {
+      "url": "https://www.chess.com/game/daily/900000001",
+      "uuid": "dec-daily-0001",
+      "pgn": "[Event \"Let's Play!\"]\n[Site \"Chess.com\"]\n[Date \"2026.12.01\"]\n[Round \"-\"]\n[White \"Opponent1\"]\n[Black \"Hikaru\"]\n[Result \"0-1\"]\n[Timezone \"UTC\"]\n[ECO \"C60\"]\n[ECOUrl \"https://www.chess.com/openings/Ruy-Lopez-Opening\"]\n[UTCDate \"2026.12.01\"]\n[UTCTime \"08:00:00\"]\n[WhiteElo \"2400\"]\n[BlackElo \"3200\"]\n[TimeControl \"1/86400\"]\n[Termination \"Hikaru won by resignation\"]\n[Link \"https://www.chess.com/game/daily/900000001\"]\n\n1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 0-1\n",
+      "time_control": "1/86400",
+      "time_class": "daily",
+      "rules": "chess",
+      "end_time": 1796112000,
+      "white": { "username": "Opponent1", "rating": 2400, "result": "resigned" },
+      "black": { "username": "Hikaru", "rating": 3200, "result": "win" }
+    },
+    {
+      "url": "https://www.chess.com/game/live/900000002",
+      "uuid": "dec-960-0002",
+      "pgn": "[Event \"Live Chess - Chess960\"]\n[Site \"Chess.com\"]\n[White \"Hikaru\"]\n[Black \"Opponent2\"]\n[Result \"1-0\"]\n[SetUp \"1\"]\n[FEN \"bbqnnrkr/pppppppp/8/8/8/8/PPPPPPPP/BBQNNRKR w HFhf - 0 1\"]\n\n1. d4 d5 1-0\n",
+      "time_control": "180",
+      "time_class": "blitz",
+      "rules": "chess960",
+      "end_time": 1796120000,
+      "white": { "username": "Hikaru", "rating": 3300, "result": "win" },
+      "black": { "username": "Opponent2", "rating": 2900, "result": "resigned" }
+    },
+    {
+      "url": "https://www.chess.com/game/live/900000003",
+      "uuid": "dec-nopgn-0003",
+      "time_control": "180",
+      "time_class": "blitz",
+      "rules": "chess",
+      "end_time": 1796130000,
+      "white": { "username": "Hikaru", "rating": 3460, "result": "abandoned" },
+      "black": { "username": "Opponent3", "rating": 3000, "result": "win" }
+    },
+    {
+      "url": "https://www.chess.com/game/live/188492787344",
+      "uuid": "7cd5b622-edda-11f1-84fb-4826e401000f",
+      "pgn": "[Event \"Live Chess\"]\n[Site \"Chess.com\"]\n[Date \"2026.12.01\"]\n[Round \"-\"]\n[White \"Hikaru\"]\n[Black \"1e41-0\"]\n[Result \"1-0\"]\n[Timezone \"UTC\"]\n[ECO \"A13\"]\n[ECOUrl \"https://www.chess.com/openings/English-Opening-Agincourt-Defense\"]\n[UTCDate \"2026.12.01\"]\n[UTCTime \"21:39:41\"]\n[WhiteElo \"3460\"]\n[BlackElo \"3085\"]\n[TimeControl \"180\"]\n[Termination \"Hikaru won by resignation\"]\n[StartTime \"21:39:41\"]\n[EndDate \"2026.12.01\"]\n[EndTime \"21:41:41\"]\n[Link \"https://www.chess.com/game/live/188492787344\"]\n\n1. c4 {[%clk 0:02:59.9]} 1... e6 {[%clk 0:02:59.1]} 2. Nc3 {[%clk 0:02:58.4]} 2... d5 {[%clk 0:02:57.2]} 3. d4 {[%clk 0:02:57]} 1-0\n",
+      "time_control": "180",
+      "time_class": "blitz",
+      "rules": "chess",
+      "end_time": 1796166101,
+      "white": { "username": "Hikaru", "rating": 3460, "result": "win" },
+      "black": { "username": "1e41-0", "rating": 3085, "result": "resigned" }
+    }
+  ]
+}

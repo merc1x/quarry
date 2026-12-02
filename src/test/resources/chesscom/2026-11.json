@@ -1,0 +1,37 @@
+{
+  "games": [
+    {
+      "url": "https://www.chess.com/game/live/800000001",
+      "uuid": "nov-0001",
+      "pgn": "[Event \"Live Chess\"]\n[Site \"Chess.com\"]\n[White \"Hikaru\"]\n[Black \"Opponent4\"]\n[Result \"1/2-1/2\"]\n[ECO \"D30\"]\n[UTCDate \"2026.11.02\"]\n[UTCTime \"10:00:00\"]\n[TimeControl \"180+2\"]\n\n1. d4 {[%clk 0:03:01]} 1... d5 {[%clk 0:03:01]} 2. c4 {[%clk 0:03:02]} 2... e6 {[%clk 0:03:02]} 1/2-1/2\n",
+      "time_control": "180+2",
+      "time_class": "blitz",
+      "rules": "chess",
+      "end_time": 1793613600,
+      "white": { "username": "Hikaru", "rating": 3400, "result": "agreed" },
+      "black": { "username": "Opponent4", "rating": 3100, "result": "agreed" }
+    },
+    {
+      "url": "https://www.chess.com/game/live/800000002",
+      "uuid": "nov-0002",
+      "pgn": "[Event \"Live Chess\"]\n[Site \"Chess.com\"]\n[White \"Opponent5\"]\n[Black \"Hikaru\"]\n[Result \"0-1\"]\n[ECO \"B50\"]\n[UTCDate \"2026.11.15\"]\n[UTCTime \"12:00:00\"]\n[TimeControl \"60\"]\n\n1. e4 {[%clk 0:00:59]} 1... c5 {[%clk 0:00:59]} 2. Nf3 {[%clk 0:00:58]} 2... d6 {[%clk 0:00:58]} 0-1\n",
+      "time_control": "60",
+      "time_class": "bullet",
+      "rules": "chess",
+      "end_time": 1794744000,
+      "white": { "username": "Opponent5", "rating": 3000, "result": "timeout" },
+      "black": { "username": "Hikaru", "rating": 3350, "result": "win" }
+    },
+    {
+      "url": "https://www.chess.com/game/live/800000003",
+      "uuid": "nov-0003",
+      "pgn": "[Event \"Live Chess\"]\n[Site \"Chess.com\"]\n[White \"Hikaru\"]\n[Black \"Opponent6\"]\n[Result \"1-0\"]\n[ECO \"A05\"]\n[UTCDate \"2026.11.28\"]\n[UTCTime \"18:00:00\"]\n[TimeControl \"600\"]\n\n1. Nf3 {[%clk 0:09:59]} 1... Nf6 {[%clk 0:09:58]} 2. g3 {[%clk 0:09:57]} 1-0\n",
+      "time_control": "600",
+      "time_class": "rapid",
+      "rules": "chess",
+      "end_time": 1795888800,
+      "white": { "username": "Hikaru", "rating": 3300, "result": "win" },
+      "black": { "username": "Opponent6", "rating": 2950, "result": "resigned" }
+    }
+  ]
+}
