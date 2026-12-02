@@ -45,7 +45,7 @@ class EvaluationBenchmarkTest extends IntegrationTest {
 
     @Test
     void measuresSequentialEvaluation() {
-        var positions = parser.parse(GAME);
+        var positions = parser.parse(GAME).moves();
         var depth = 16;
 
         var start = Instant.now();
@@ -63,7 +63,7 @@ class EvaluationBenchmarkTest extends IntegrationTest {
 
     @Test
     void measuresParallelEvaluation() {
-        var fens = parser.parse(GAME).stream().map(m -> m.fen()).toList();
+        var fens = parser.parse(GAME).moves().stream().map(m -> m.fen()).toList();
         var depth = 16;
 
         var start = Instant.now();

@@ -60,6 +60,30 @@ public class Game {
         return pgn;
     }
 
+    public Instant getPlayedAt() {
+        return playedAt;
+    }
+
+    public String getWhite() {
+        return white;
+    }
+
+    public String getBlack() {
+        return black;
+    }
+
+    public String getResult() {
+        return result;
+    }
+
+    public String getEco() {
+        return eco;
+    }
+
+    public String getTimeControl() {
+        return timeControl;
+    }
+
     public void setPlayedAt(Instant playedAt) {
         this.playedAt = playedAt;
     }

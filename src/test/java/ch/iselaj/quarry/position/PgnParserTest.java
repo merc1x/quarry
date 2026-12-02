@@ -20,7 +20,7 @@ class PgnParserTest {
 
     @Test
     void parsesEveryHalfMove() {
-        var moves = parser.parse(STANDARD_GAME);
+        var moves = parser.parse(STANDARD_GAME).moves();
 
         assertThat(moves).hasSize(5);
         assertThat(moves.getFirst().san()).isEqualTo("e4");
@@ -30,7 +30,7 @@ class PgnParserTest {
 
     @Test
     void startsFromTheStandardPosition() {
-        var first = parser.parse(STANDARD_GAME).getFirst();
+        var first = parser.parse(STANDARD_GAME).moves().getFirst();
 
         assertThat(first.fen()).startsWith("rnbqkbnr/pppppppp/8/8/4P3");
     }
@@ -39,5 +39,16 @@ class PgnParserTest {
     void rejectsMalformedPgn() {
         assertThatThrownBy(() -> parser.parse("this is not a pgn"))
                 .isInstanceOf(RuntimeException.class);
+    }
+
+    @Test
+    void missingTagsAreNullNotEmpty() {
+        var meta = parser.parse(STANDARD_GAME).meta();
+
+        assertThat(meta.white()).isEqualTo("A");
+        assertThat(meta.result()).isEqualTo("1-0");
+        assertThat(meta.playedAt()).isNull();
+        assertThat(meta.eco()).isNull();
+        assertThat(meta.timeControl()).isNull();
     }
 }

@@ -47,4 +47,12 @@ public class Position {
     public int getPly() {
         return ply;
     }
+
+    public String getSan() {
+        return san;
+    }
+
+    public String getUci() {
+        return uci;
+    }
 }
