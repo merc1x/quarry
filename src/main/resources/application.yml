@@ -19,3 +19,5 @@ quarry:
   engine:
     path: ${QUARRY_STOCKFISH_PATH:stockfish}
     pool-size: 0
+  cors:
+    allowed-origins: http://localhost:3000
