@@ -41,6 +41,7 @@ public class LichessGameSource implements GameSource {
                 .pathSegment(username)
                 .queryParam("max", max)
                 .queryParam("evals", true)
+                .queryParam("opening", true)
                 .queryParam("pgnInJson", true)
                 .build()
                 .encode()
